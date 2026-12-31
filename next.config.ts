@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         { source: "/wehaaam", destination: `${WEHAAAM}/index.html` },
+        { source: "/wehaaam2027", destination: `${WEHAAAM}/2027/index.html` },
         { source: "/wehaaam/gift", destination: `${WEHAAAM}/gift/index.html` },
         { source: "/wehaaam/:path*", destination: `${WEHAAAM}/:path*` },
       ],

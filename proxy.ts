@@ -38,6 +38,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // skip API routes, Next internals, /wehaaam (its own site, see next.config.ts) and any file with an extension (images, icons, robots…)
-  matcher: ["/((?!api|_next|wehaaam(?:/|$)|.*\\..*).*)"],
+  // skip API routes, Next internals, /wehaaam and /wehaaam2027 (their own site, see next.config.ts) and any file with an extension (images, icons, robots…)
+  matcher: ["/((?!api|_next|wehaaam(?:2027)?(?:/|$)|.*\\..*).*)"],
 };
