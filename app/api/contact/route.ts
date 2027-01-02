@@ -9,6 +9,18 @@ const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slic
 // keep user text from breaking out of the embed or faking mentions
 const safe = (v: string) => v.replace(/@/g, "@​").replace(/`/g, "'");
 
+// Stand-in limiter for when the database is down, so a real request still gets
+// through: per server instance, 3 per visitor and 15 in total every 10 minutes.
+const WINDOW = 600_000;
+let recent: { who: string; at: number }[] = [];
+function overLocalLimit(who: string) {
+  const now = Date.now();
+  recent = recent.filter((r) => now - r.at < WINDOW);
+  if (recent.length >= 15 || recent.filter((r) => r.who === who).length >= 3) return true;
+  recent.push({ who, at: now });
+  return false;
+}
+
 export async function POST(req: Request) {
   const webhook = process.env.DISCORD_WEBHOOK_URL;
   if (!webhook) {
@@ -51,18 +63,21 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Please add your name, how to reach you, and a few words about the project." }, { status: 400 });
   }
 
+  let limited: boolean;
+  let who = "unknown";
   try {
+    who = await rateLimitIdentifier(req);
     await ensurePortalTables();
-    const identifier = await rateLimitIdentifier(req);
-    if ((await consumeRateLimit(identifier, "contact", 600)) > 3) {
-      return NextResponse.json(
-        { error: "Too many messages. Please wait a few minutes and try again." },
-        { status: 429, headers: { "Retry-After": "600" } },
-      );
-    }
+    limited = (await consumeRateLimit(who, "contact", 600)) > 3;
   } catch (err) {
-    console.error("[contact] rate limit unavailable:", err);
-    return NextResponse.json({ error: "Couldn't send right now. Please try again later." }, { status: 503 });
+    console.error("[contact] database rate limit unavailable, using the local one:", err);
+    limited = overLocalLimit(who);
+  }
+  if (limited) {
+    return NextResponse.json(
+      { error: "Too many messages. Please wait a few minutes and try again." },
+      { status: 429, headers: { "Retry-After": "600" } },
+    );
   }
 
   const ping = process.env.DISCORD_PING_USER_ID?.trim();
@@ -74,7 +89,7 @@ export async function POST(req: Request) {
       {
         title: `New request · ${safe(name)}`,
         description: safe(message),
-        color: 0xc642f3,
+        color: 0xff5a4a,
         fields: [
           { name: "Contact", value: safe(reach), inline: true },
           { name: "Language", value: safe(text(body.lang, 10)) || "?", inline: true },
