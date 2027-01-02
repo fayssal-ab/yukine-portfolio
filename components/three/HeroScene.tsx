@@ -1,79 +1,57 @@
 "use client";
 
-import { Suspense, useRef, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Float, Image, Lightformer, RoundedBox, Sparkles } from "@react-three/drei";
+import { Environment, Lightformer, PerformanceMonitor, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 import { useInViewFrameloop } from "./useInViewFrameloop";
-import Mascot from "./Mascot";
+import Mascot, { CharacterLights, FoxfireRing, Moon } from "./Mascot";
+import { curveOf, sweep } from "./character/geometry";
 
-type ScreenProps = {
-  url: string;
-  aspect: number;
-  width: number;
-  position: [number, number, number];
-  rotation: [number, number, number];
-  speed: number;
-};
-
-/** A project screenshot on a thin rounded slab that lifts toward the camera on hover. */
-function Screen({ url, aspect, width, position, rotation, speed }: ScreenProps) {
-  const group = useRef<THREE.Group>(null);
-  const [hover, setHover] = useState(false);
-  const h = width / aspect;
-
-  useFrame((_, dt) => {
-    const g = group.current;
-    if (!g) return;
-    const s = hover ? 1.06 : 1;
-    g.scale.x = THREE.MathUtils.damp(g.scale.x, s, 6, dt);
-    g.scale.y = THREE.MathUtils.damp(g.scale.y, s, 6, dt);
-    g.position.z = THREE.MathUtils.damp(g.position.z, position[2] + (hover ? 0.35 : 0), 6, dt);
-  });
-
+/** A lacquered shrine gate standing behind him. */
+function Torii({ position, scale }: { position: [number, number, number]; scale: number }) {
+  const roof = useMemo(() => {
+    const beam = (w: number, y: number, lift: number) => curveOf([[-w, y + lift, 0], [-w / 2, y + lift * 0.2, 0], [0, y, 0], [w / 2, y + lift * 0.2, 0], [w, y + lift, 0]]);
+    const out = () => new THREE.Vector3(0, 1, 0);
+    const box = { segs: 40, radial: 4, out };
+    return [sweep(beam(2.15, 2.25, 0.24), () => 0.24, () => 0.13, box), sweep(beam(1.95, 2.02, 0.2), () => 0.2, () => 0.15, box)];
+  }, []);
+  const red = <meshPhysicalMaterial color="#c81d30" roughness={0.3} clearcoat={0.9} clearcoatRoughness={0.15} emissive="#7a0a18" emissiveIntensity={0.35} />;
+  const black = <meshPhysicalMaterial color="#14060f" roughness={0.3} clearcoat={0.8} />;
   return (
-    <Float speed={speed} rotationIntensity={0.25} floatIntensity={0.6}>
-      <group
-        ref={group}
-        position={position}
-        rotation={rotation}
-        onPointerOver={(e) => (e.stopPropagation(), setHover(true))}
-        onPointerOut={() => setHover(false)}
-      >
-        <RoundedBox args={[width + 0.08, h + 0.08, 0.06]} radius={0.06} smoothness={4} position={[0, 0, -0.04]}>
-          <meshStandardMaterial color="#141418" metalness={0.6} roughness={0.35} />
-        </RoundedBox>
-        <Image url={url} scale={[width, h]} radius={0.05} toneMapped={false} />
-      </group>
-    </Float>
-  );
-}
-
-function Chrome({ position, scale, kind }: { position: [number, number, number]; scale: number; kind: "torus" | "ico" | "sphere" }) {
-  const ref = useRef<THREE.Mesh>(null);
-  useFrame((_, dt) => {
-    if (!ref.current) return;
-    ref.current.rotation.x += dt * 0.25;
-    ref.current.rotation.y += dt * 0.35;
-  });
-  return (
-    <Float speed={1.4} rotationIntensity={0.8} floatIntensity={1.2}>
-      <mesh ref={ref} position={position} scale={scale}>
-        {kind === "torus" && <torusGeometry args={[1, 0.36, 48, 120]} />}
-        {kind === "ico" && <icosahedronGeometry args={[1, 0]} />}
-        {kind === "sphere" && <sphereGeometry args={[1, 48, 48]} />}
-        <meshStandardMaterial color={kind === "sphere" ? "#c642f3" : "#e9e7e2"} metalness={1} roughness={kind === "sphere" ? 0.25 : 0.08} />
+    <group position={position} scale={scale}>
+      <mesh geometry={roof[0]}>{black}</mesh>
+      <mesh geometry={roof[1]}>{red}</mesh>
+      <mesh position={[0, 1.3, 0]}>
+        <boxGeometry args={[3.3, 0.2, 0.2]} />
+        {red}
       </mesh>
-    </Float>
+      <mesh position={[0, 1.66, 0.02]}>
+        <boxGeometry args={[0.28, 0.5, 0.16]} />
+        <meshStandardMaterial color="#ffd36a" metalness={0.9} roughness={0.3} />
+      </mesh>
+      {[1, -1].map((s) => (
+        <group key={s} position={[s * 1.25, 0, 0]} rotation={[0, 0, s * 0.045]}>
+          <mesh position={[0, -0.3, 0]}>
+            <cylinderGeometry args={[0.14, 0.17, 4.6, 24]} />
+            {red}
+          </mesh>
+          <mesh position={[0, -2.5, 0]}>
+            <cylinderGeometry args={[0.22, 0.24, 0.4, 24]} />
+            {black}
+          </mesh>
+        </group>
+      ))}
+    </group>
   );
 }
 
-/** Camera eases toward the pointer, so the whole scene tilts with the mouse. */
+/** Camera eases toward the pointer, so the moon, the gate and the character part in depth. */
 function Rig() {
   useFrame((state, dt) => {
     const cam = state.camera;
-    cam.position.x = THREE.MathUtils.damp(cam.position.x, state.pointer.x * 0.9, 2.5, dt);
-    cam.position.y = THREE.MathUtils.damp(cam.position.y, state.pointer.y * 0.6, 2.5, dt);
+    cam.position.x = THREE.MathUtils.damp(cam.position.x, state.pointer.x * 0.55, 2.5, dt);
+    cam.position.y = THREE.MathUtils.damp(cam.position.y, state.pointer.y * 0.28, 2.5, dt);
     cam.lookAt(0, 0, 0);
   });
   return null;
@@ -81,36 +59,32 @@ function Rig() {
 
 export default function HeroScene() {
   const { ref, frameloop } = useInViewFrameloop();
+  const [dpr, setDpr] = useState<number | [number, number]>([1, 1.6]);
 
   return (
-    <div ref={ref} className="h-full w-full">
+    <div ref={ref} className="fade-bottom fade-sides h-full w-full">
       <Canvas
+        shadows="percentage"
         frameloop={frameloop}
-        dpr={[1, 1.6]}
-        camera={{ position: [0, 0, 7], fov: 34 }}
+        dpr={dpr}
+        camera={{ position: [0, 0, 7.4], fov: 34 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         eventSource={typeof document !== "undefined" ? document.body : undefined}
         eventPrefix="client"
       >
+        {/* slower graphics cards drop to a lighter resolution instead of stuttering */}
+        <PerformanceMonitor onDecline={() => setDpr(1)} onFallback={() => setDpr(0.8)} flipflops={2} />
         <Suspense fallback={null}>
-          <ambientLight intensity={0.4} />
-          <Screen url="/projects/ravo-home.webp" aspect={1440 / 900} width={3.1} position={[0.25, 1.05, -0.6]} rotation={[0.05, -0.32, 0.06]} speed={1.2} />
-          <Screen url="/projects/ono.webp" aspect={1440 / 900} width={3.0} position={[-0.8, -0.15, 0.2]} rotation={[0, 0.28, -0.04]} speed={1.5} />
-          <Screen url="/projects/jballin.webp" aspect={1440 / 840} width={2.5} position={[0.45, -1.3, 0.9]} rotation={[-0.04, -0.2, 0.03]} speed={1.8} />
-
-          <Chrome kind="torus" position={[-1.9, 1.55, -0.4]} scale={0.32} />
-          <Chrome kind="ico" position={[1.9, -0.1, 0.4]} scale={0.3} />
-          <directionalLight position={[3, 4, 5]} intensity={1.2} />
-          <pointLight position={[-3, 0, 3]} intensity={6} color="#c642f3" />
-          <Mascot scale={0.42} position={[-0.85, -0.45, 1.9]} pose="laptop" />
-
-          <Sparkles count={60} scale={[7, 5, 3]} size={2} speed={0.3} color="#b57cff" opacity={0.6} />
-
-          <Environment resolution={256} frames={1}>
+          <CharacterLights />
+          <Moon position={[0.7, 0.5, -3]} size={4} />
+          <Torii position={[-1.35, -0.3, -2.1]} scale={0.6} />
+          <FoxfireRing count={5} />
+          <Mascot scale={0.9} position={[0.1, 0.78, 0]} pose="idle" />
+          <Sparkles count={45} scale={[6, 5, 3]} size={3} speed={0.35} color="#ffc4cf" opacity={0.8} />
+          <Environment resolution={256} frames={1} environmentIntensity={0.45}>
             <Lightformer form="rect" intensity={3} position={[0, 4, 3]} scale={[8, 2, 1]} />
-            <Lightformer form="rect" intensity={2.5} color="#c642f3" position={[-5, 0, 1]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
-            <Lightformer form="rect" intensity={2} color="#45bcf4" position={[5, -1, 1]} rotation-y={-Math.PI / 2} scale={[6, 3, 1]} />
-            <Lightformer form="ring" intensity={2} position={[0, 0, -6]} scale={4} />
+            <Lightformer form="rect" intensity={2.5} color="#5fdcff" position={[-5, 0, 1]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
+            <Lightformer form="rect" intensity={3} color="#ff5a4a" position={[5, -1, 1]} rotation-y={-Math.PI / 2} scale={[6, 3, 1]} />
           </Environment>
           <Rig />
         </Suspense>

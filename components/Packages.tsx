@@ -17,7 +17,7 @@ export default function Packages() {
           viewport={{ once: true, margin: "0px 0px -8% 0px" }}
           transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
           className={`spot relative flex flex-col rounded-[28px] border p-8 ${
-            i === 1 ? "border-brand/60 bg-[linear-gradient(160deg,rgba(198,66,243,.18),rgba(69,188,244,.06)_60%,transparent)]" : "border-line bg-ink-2"
+            i === 1 ? "border-brand/60 bg-[linear-gradient(160deg,rgba(255,90,74,.18),rgba(95,220,255,.06)_60%,transparent)]" : "border-line bg-ink-2"
           }`}
         >
           {i === 1 && (
@@ -36,7 +36,7 @@ export default function Packages() {
           </ul>
           <Link
             href="/contact"
-            className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-semibold transition-colors ${
+            className={`mt-8 inline-flex items-center justify-center gap-2 px-box px-6 py-3.5 font-semibold transition-colors ${
               i === 1 ? "bg-brand text-on-brand hover:bg-brand-2" : "border border-line hover:border-paper/40"
             }`}
           >

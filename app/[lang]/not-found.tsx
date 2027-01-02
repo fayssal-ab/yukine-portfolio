@@ -19,10 +19,10 @@ export default function NotFound() {
         </h1>
         <p className="mt-8 max-w-md text-lg text-dim">{t.text}</p>
         <div className="mt-10 flex flex-wrap gap-3">
-          <Link href="/" className="rounded-full bg-brand px-7 py-4 font-semibold text-on-brand transition-colors hover:bg-brand-2">
+          <Link href="/" className="px-box bg-brand px-7 py-4 font-semibold text-on-brand transition-colors hover:bg-brand-2">
             {t.home}
           </Link>
-          <Link href="/work" className="rounded-full border border-line px-7 py-4 font-semibold transition-colors hover:border-paper/40">
+          <Link href="/work" className="px-box px-7 py-4 font-semibold transition-colors hover:border-paper/40">
             {t.work}
           </Link>
         </div>

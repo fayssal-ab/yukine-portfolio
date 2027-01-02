@@ -24,7 +24,7 @@ function useCan3D(minWidth: number) {
 }
 
 export function Hero3D({ fallback }: { fallback: ReactNode }) {
-  const ok = useCan3D(1024);
+  const ok = useCan3D(0);
   return ok ? <HeroScene /> : <>{fallback}</>;
 }
 
@@ -33,7 +33,7 @@ export function Shape3D({ kind, minWidth = 768 }: { kind: ShapeKind; minWidth?: 
   return ok ? <ShapeScene kind={kind} /> : null;
 }
 
-/** Kai, the YUKINE mascot, on any screen size (falls back to the logo without WebGL). */
+/** YUKINE, the 3D character, on any screen size (falls back to the logo without WebGL). */
 export function Mascot3D({ pose = "read" }: { pose?: Pose }) {
   const ok = useCan3D(0);
   return ok ? <ShapeScene kind={`mascot-${pose}`} /> : null;

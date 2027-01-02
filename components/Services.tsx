@@ -35,16 +35,16 @@ export default function Services() {
                     animate={{ scaleY: active ? 1 : 0 }}
                     transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   />
-                  <span className={`relative hidden w-12 font-mono md:block text-sm transition-colors ${active ? "text-[#0d0618]" : "text-brand"}`}>0{i + 1}</span>
+                  <span className={`relative hidden w-12 font-mono md:block text-sm transition-colors ${active ? "text-[#14060f]" : "text-brand"}`}>0{i + 1}</span>
                   <span
                     className={`relative flex-1 font-display text-[clamp(1.4rem,4.4vw,3.8rem)] font-extrabold uppercase leading-none tracking-[-0.02em] transition-all duration-500 ${
-                      active ? "translate-x-2 rtl:-translate-x-2 text-[#0d0618] md:translate-x-6 md:rtl:-translate-x-6" : ""
+                      active ? "translate-x-2 rtl:-translate-x-2 text-[#14060f] md:translate-x-6 md:rtl:-translate-x-6" : ""
                     }`}
                   >
                     {s.title}
                   </span>
                   <motion.span
-                    className={`relative mr-4 text-3xl ${active ? "text-[#0d0618]" : "text-dim"}`}
+                    className={`relative mr-4 text-3xl ${active ? "text-[#14060f]" : "text-dim"}`}
                     animate={{ rotate: active ? 45 : 0 }}
                   >
                     +

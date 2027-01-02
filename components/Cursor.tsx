@@ -42,13 +42,13 @@ export default function Cursor() {
     <>
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[100] flex items-center justify-center rounded-full font-mono text-[11px] font-medium uppercase tracking-widest text-[#0d0618]"
+        className="pointer-events-none fixed left-0 top-0 z-[100] flex items-center justify-center rounded-full font-mono text-[11px] font-medium uppercase tracking-widest text-[#14060f]"
         style={{ x: rx, y: ry, translateX: "-50%", translateY: "-50%" }}
         animate={{
           width: size,
           height: size,
-          backgroundColor: mode === "label" ? "#c642f3" : "rgba(198,66,243,0)",
-          borderColor: mode === "idle" ? "rgba(241,239,233,.45)" : "rgba(198,66,243,1)",
+          backgroundColor: mode === "label" ? "#ff5a4a" : "rgba(255,90,74,0)",
+          borderColor: mode === "idle" ? "rgba(241,239,233,.45)" : "rgba(255,90,74,1)",
         }}
         transition={{ type: "spring", stiffness: 300, damping: 25 }}
       >

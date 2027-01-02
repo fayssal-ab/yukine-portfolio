@@ -18,7 +18,7 @@ export default function XButton({ className = "" }: { className?: string }) {
       href={contact.x}
       target="_blank"
       rel="noopener"
-      className={`group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-paper px-6 py-4 font-semibold text-ink ${className}`}
+      className={`group relative inline-flex items-center gap-3 overflow-hidden px-box bg-paper px-6 py-4 font-semibold text-ink ${className}`}
     >
       <span className="absolute inset-0 translate-y-full bg-gradient-to-r from-brand to-brand-2 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
       <XIcon className="relative h-4 w-4" />

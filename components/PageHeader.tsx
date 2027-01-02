@@ -26,7 +26,8 @@ export default function PageHeader({
   const d = introDelay();
   return (
     <section className={`relative overflow-hidden ${compact ? "pb-10 pt-32 md:pb-12 md:pt-36" : "pb-20 pt-40 md:pb-28 md:pt-48"}`}>
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_20%,rgba(198,66,243,.18),transparent_50%),radial-gradient(ellipse_at_60%_80%,rgba(69,188,244,.08),transparent_50%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_20%,rgba(255,90,74,.18),transparent_50%),radial-gradient(ellipse_at_60%_80%,rgba(95,220,255,.08),transparent_50%)]" />
+      <div aria-hidden className="pixel-stars pointer-events-none absolute inset-0" />
       <div aria-hidden className={`pointer-events-none absolute hidden md:block ${compact ? "-end-10 top-10 h-[380px] w-[380px] lg:end-10" : "-end-24 top-16 h-[560px] w-[560px] lg:end-0"}`}>
         <Shape3D kind={shape} />
       </div>

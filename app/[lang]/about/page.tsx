@@ -22,8 +22,8 @@ export default async function AboutPage({ params }: P) {
     <>
       <PageHeader eyebrow={a.eyebrow} shape="blob" title={[a.title[0], <span key="y" className="text-gradient">{a.title[1]}</span>]} intro={a.intro}>
         <div className="flex items-center gap-5">
-          <span className="rounded-full bg-gradient-to-br from-brand to-brand-2 p-[3px]">
-            <Image src="/logo.webp" alt="YUKINE" width={96} height={96} className="rounded-full" priority />
+          <span className="px-box bg-ink-3">
+            <Image src="/avatar.webp" alt="YUKINE" width={96} height={96} priority />
           </span>
           <div className="text-sm text-dim">
             <p className="font-display text-lg font-bold text-paper">YUKINE</p>
@@ -43,11 +43,12 @@ export default async function AboutPage({ params }: P) {
       </section>
 
       <section className="relative overflow-hidden border-t border-line bg-ink-2">
-        <div className="mx-auto grid max-w-7xl items-center gap-6 px-5 py-20 md:grid-cols-[1fr_1.2fr]">
+        <div aria-hidden className="pixel-stars pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-5 py-20 md:grid-cols-[1fr_1.2fr]">
           <div>
             <Eyebrow n="02">{a.meet}</Eyebrow>
             <p className="font-display text-[clamp(2rem,5vw,4rem)] font-extrabold uppercase leading-[0.95]">
-              <span className="text-gradient">Kai</span>
+              <span className="text-gradient">Yukine</span>
             </p>
             <p className="mt-4 text-lg text-dim">{a.meetText}</p>
           </div>

@@ -32,7 +32,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
             <motion.div
               key={i}
               className="relative flex-1 overflow-hidden"
-              style={{ marginTop: i ? -1 : 0, background: "#0a0712" }}
+              style={{ marginTop: i ? -1 : 0, background: "#10050c" }}
               initial={{ x: 0 }}
               animate={{ x: `${dirX * 105}%` }}
               transition={{ duration: 0.62, delay: 0.38 + Math.abs(i - (STRIPS - 1) / 2) * 0.045, ease: out }}
@@ -40,7 +40,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
               {/* RGB-split edge that trails each strip */}
               <span
                 className="absolute inset-y-0 w-[3px]"
-                style={{ [dirX > 0 ? "left" : "right"]: 0, background: i % 3 === 0 ? "#45bcf4" : i % 3 === 1 ? "#c642f3" : "#f6f2e7", boxShadow: "0 0 24px currentColor" }}
+                style={{ [dirX > 0 ? "left" : "right"]: 0, background: i % 3 === 0 ? "#5fdcff" : i % 3 === 1 ? "#ff5a4a" : "#fff8f2", boxShadow: "0 0 24px currentColor" }}
               />
               {/* scanlines */}
               <span className="absolute inset-0 opacity-30" style={{ backgroundImage: "repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 1px, transparent 1px 4px)" }} />
@@ -76,8 +76,8 @@ export default function Template({ children }: { children: React.ReactNode }) {
             </span>
           </div>
           <p className="relative mt-3 font-display text-[clamp(2.6rem,11vw,9rem)] font-extrabold uppercase leading-none tracking-[-0.04em] text-paper">
-            <span className="absolute inset-0 translate-x-[3px] text-[#45bcf4] opacity-70 mix-blend-screen">{label}</span>
-            <span className="absolute inset-0 -translate-x-[3px] text-[#c642f3] opacity-70 mix-blend-screen">{label}</span>
+            <span className="absolute inset-0 translate-x-[3px] text-[#5fdcff] opacity-70 mix-blend-screen">{label}</span>
+            <span className="absolute inset-0 -translate-x-[3px] text-[#ff5a4a] opacity-70 mix-blend-screen">{label}</span>
             <span className="relative">{label}</span>
           </p>
         </motion.div>

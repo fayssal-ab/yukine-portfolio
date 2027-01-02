@@ -54,6 +54,10 @@ The app creates only tables prefixed `portfolio_` and does not alter the Discord
 
 `/` home · `/work` all work · `/work/[slug]` case study with a screenshot album · `/services` · `/about` · `/contact`
 
+## The 3D character
+
+`components/three/Mascot.tsx` is YUKINE as in the Kick and YouTube art. The head, hair, clothes and mask are sculpted in code (`components/three/character/`), so there is no model file to load. Poses: `idle`, `read`, `wave`, `laptop`, `think`, `cheer`, `lost`.
+
 ## Edit content
 
 All text, projects, albums, services, packages, FAQ and links live in `lib/data.ts`. Screenshots are in `public/projects/`.

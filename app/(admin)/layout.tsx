@@ -7,7 +7,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#0a0712" };
+export const viewport: Viewport = { themeColor: "#10050c" };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (

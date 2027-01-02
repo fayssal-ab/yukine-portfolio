@@ -3,7 +3,7 @@ import { stack } from "@/lib/data";
 export default function Marquee() {
   const row = [...stack, ...stack];
   return (
-    <section dir="ltr" aria-label="Tools I use" className="relative -rotate-2 border-y border-line bg-brand py-5 text-[#0d0618]">
+    <section dir="ltr" aria-label="Tools I use" className="relative -rotate-2 border-y border-line bg-brand py-5 text-[#14060f]">
       <div className="overflow-hidden">
         <div className="marquee" style={{ ["--speed" as string]: "45s" }}>
           {row.map((s, i) => (

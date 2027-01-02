@@ -66,7 +66,7 @@ export default function Footer() {
         aria-hidden
         dir="ltr"
         className="pointer-events-none select-none bg-gradient-to-b from-paper/[0.09] to-transparent bg-clip-text text-center font-display text-[13.5vw] font-extrabold uppercase leading-[0.78] tracking-[-0.05em] text-transparent xl:text-[11.5rem]"
-        style={{ fontFamily: "var(--font-syne)" }}
+        style={{ fontFamily: "var(--font-pixel)" }}
       >
         Yukine
       </p>

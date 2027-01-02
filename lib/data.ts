@@ -21,10 +21,12 @@ export const contact = {
   x: "https://x.com/yuuukine1",
   xHandle: "@yuuukine1",
   socials: [
+    { label: "Kick", href: "https://kick.com/yuuukine" },
     { label: "X", href: "https://x.com/yuuukine1" },
     { label: "GitHub", href: "https://github.com/fayssal-ab" },
     { label: "Instagram", href: "https://www.instagram.com/fay55al" },
     { label: "YouTube", href: "https://www.youtube.com/@yukine1" },
+    { label: "TikTok", href: "https://www.tiktok.com/@yukineee1" },
   ],
 };
 

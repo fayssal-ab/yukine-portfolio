@@ -39,7 +39,7 @@ export default function DiscordButton({ variant = "ghost", className = "" }: { v
       : "border border-line bg-ink-2/70 text-paper backdrop-blur hover:border-[#5865F2]";
 
   return (
-    <button onClick={copy} className={`relative inline-flex items-center gap-3 rounded-full px-6 py-4 font-semibold transition-colors ${base} ${className}`}>
+    <button onClick={copy} className={`relative inline-flex items-center gap-3 px-box px-6 py-4 font-semibold transition-colors ${base} ${className}`}>
       <DiscordIcon className="h-4 w-5" />
       <span className="relative inline-grid overflow-hidden">
         <AnimatePresence mode="popLayout" initial={false}>

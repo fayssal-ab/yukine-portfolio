@@ -54,17 +54,17 @@ export default function Preloader() {
           >
             <div
               className="pointer-events-none absolute h-[520px] w-[520px] rounded-full opacity-60 blur-3xl"
-              style={{ background: "radial-gradient(circle, rgba(198,66,243,.35), rgba(69,188,244,.12) 45%, transparent 70%)" }}
+              style={{ background: "radial-gradient(circle, rgba(255,90,74,.35), rgba(95,220,255,.12) 45%, transparent 70%)" }}
             />
             <div className="relative h-[180px] w-[180px]">
               <svg viewBox="0 0 180 180" className="absolute inset-0 -rotate-90">
                 <defs>
                   <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#c642f3" />
-                    <stop offset="100%" stopColor="#45bcf4" />
+                    <stop offset="0%" stopColor="#ff5a4a" />
+                    <stop offset="100%" stopColor="#5fdcff" />
                   </linearGradient>
                 </defs>
-                <circle cx="90" cy="90" r={R} fill="none" stroke="#2a2239" strokeWidth="2" />
+                <circle cx="90" cy="90" r={R} fill="none" stroke="#43182b" strokeWidth="2" />
                 <circle
                   cx="90"
                   cy="90"
@@ -83,11 +83,11 @@ export default function Preloader() {
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute inset-[18px] overflow-hidden rounded-full"
               >
-                <Image src="/logo.webp" alt="" fill sizes="144px" priority className="object-cover" />
+                <Image src="/avatar.webp" alt="" fill sizes="144px" priority className="object-cover" />
               </motion.div>
             </div>
 
-            <div dir="ltr" style={{ fontFamily: "var(--font-syne)" }} className="mt-10 flex overflow-hidden font-display text-3xl font-extrabold tracking-[0.3em]">
+            <div dir="ltr" style={{ fontFamily: "var(--font-pixel)" }} className="mt-10 flex overflow-hidden font-display text-3xl font-extrabold tracking-[0.3em]">
               {"YUKINE".split("").map((ch, i) => (
                 <motion.span
                   key={i}

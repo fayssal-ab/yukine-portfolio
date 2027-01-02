@@ -29,12 +29,12 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: { default: t.meta.title, template: "%s · YUKINE" },
     description: t.meta.description,
     alternates: { languages: Object.fromEntries(locales.map((l) => [localeInfo[l].html, `/${l}`])) },
-    openGraph: { title: t.meta.title, description: t.meta.description, images: ["/projects/ravo-home.webp"], siteName: "YUKINE", locale: localeInfo[lang].html },
+    openGraph: { title: t.meta.title, description: t.meta.description, images: ["/og.png"], siteName: "YUKINE", locale: localeInfo[lang].html },
     twitter: { card: "summary_large_image", creator: "@yuuukine1" },
   };
 }
 
-export const viewport: Viewport = { themeColor: "#0a0712" };
+export const viewport: Viewport = { themeColor: "#10050c" };
 
 export default async function RootLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await params;

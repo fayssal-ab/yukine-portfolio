@@ -94,10 +94,10 @@ export default function ContactDock() {
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="contact-dock"
-            className="group flex items-center gap-3 rounded-full border border-brand/40 bg-ink-2/90 py-1.5 pe-5 ps-1.5 shadow-[0_10px_40px_rgba(198,66,243,.35)] backdrop-blur-xl"
+            className="group flex items-center gap-3 rounded-full border border-brand/40 bg-ink-2/90 py-1.5 pe-5 ps-1.5 shadow-[0_10px_40px_rgba(255,90,74,.35)] backdrop-blur-xl"
           >
             <span className="relative">
-              <Image src="/logo.webp" alt="" width={40} height={40} className="rounded-full" />
+              <Image src="/avatar.webp" alt="" width={40} height={40} className="rounded-full" />
               <span className="absolute -bottom-0.5 -end-0.5 h-3 w-3 rounded-full border-2 border-ink-2 bg-brand-2" />
             </span>
             <span className="text-sm font-semibold">{open ? t.dock.close : t.dock.button}</span>

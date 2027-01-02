@@ -140,7 +140,7 @@ export default function Nav() {
             solid || open ? "border-line bg-ink/75 backdrop-blur-xl" : "border-transparent"
           }`}
         >
-          <Link href="/" aria-label="YUKINE" className="shrink-0 rounded-full">
+          <Link href="/" aria-label="YUKINE" className="shrink-0">
             <Logo />
           </Link>
 
@@ -168,7 +168,7 @@ export default function Nav() {
             </div>
             <Link
               href="/contact"
-              className="group relative hidden items-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand xl:inline-flex"
+              className="group relative hidden items-center gap-2 overflow-hidden whitespace-nowrap px-box bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand xl:inline-flex"
             >
               <span className="absolute inset-0 translate-y-full bg-brand-2 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
               <span className="relative">{t.nav.start}</span>
@@ -199,7 +199,7 @@ export default function Nav() {
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.6, ease }}
           >
-            <div aria-hidden className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_80%_10%,rgba(198,66,243,.25),transparent_55%),radial-gradient(ellipse_at_10%_90%,rgba(69,188,244,.18),transparent_55%)]" />
+            <div aria-hidden className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_80%_10%,rgba(255,90,74,.25),transparent_55%),radial-gradient(ellipse_at_10%_90%,rgba(95,220,255,.18),transparent_55%)]" />
             <ul className="relative flex flex-col">
               {navKeys.map((l, i) => (
                 <li key={l.href} className="overflow-hidden border-b border-line/60">

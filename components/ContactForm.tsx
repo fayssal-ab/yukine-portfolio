@@ -86,7 +86,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
               <button
                 type="submit"
                 disabled={status.kind === "sending"}
-                className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-brand px-8 py-4 font-semibold text-on-brand disabled:opacity-60"
+                className="group relative inline-flex items-center gap-3 overflow-hidden px-box bg-brand px-8 py-4 font-semibold text-on-brand disabled:opacity-60"
               >
                 <span className="absolute inset-0 translate-y-full rounded-full bg-paper transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
                 <span className="relative">{status.kind === "sending" ? c.sending : c.send}</span>
